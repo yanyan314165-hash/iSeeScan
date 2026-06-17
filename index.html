@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>iSeeScan</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    margin:0;
+
+    background:
+    linear-gradient(
+    rgba(0,80,255,.5),
+    rgba(0,20,80,.9)
+    ),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+
+    background-size:cover;
+    background-attachment:fixed;
+
+    color:white;
+
+}
+
+
+header{
+
+    text-align:center;
+    padding:50px;
+
+}
+
+
+h1{
+
+    font-size:60px;
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px cyan;
+
+}
+
+
+
+.categories{
+
+    width:90%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+.card{
+
+    background:
+    rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    padding:50px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    background:
+    rgba(0,200,255,.3);
+
+}
+
+
+
+.card h2{
+
+    font-size:28px;
+
+}
+
+
+
+#content{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+
+
+.problem{
+
+    background:#111827;
+
+    padding:20px;
+
+    margin:15px 0;
+
+    border-radius:15px;
+
+}
+
+
+
+button{
+
+    background:#00eaff;
+
+    border:0;
+
+    padding:10px 20px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+<h1>iSeeScan</h1>
+
+<p>
+School Computer Laboratory Troubleshooting System
+</p>
+
+</header>
+
+
+
+<div class="categories">
+
+
+<div class="card" onclick="showProblems('software')">
+
+<h2>Software Problems</h2>
+
+<p>Issues with the operating system, programs, or settings</p>
+
+</div>
+
+
+
+<div class="card" onclick="showProblems('hardware')">
+
+<h2>Hardware Problems</h2>
+
+<p>Physical part that are outdated, damaged or failing</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="showProblems('user')">
+
+<h2>User Related Problems</h2>
+
+<p>Problems caused by how students/teachers use the PC</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="showProblems('network')">
+
+<h2>Network & Maintenance</h2>
+
+<p>Issues from lack of upkeep or connectivity</p>
+
+</div>
+
+
+</div>
+
+
+
+<div id="content"></div>
+
+
+
+<script>
+
+
+let database={
+
+
+software:[
+
+["Computer is running slow","Delete temporary files, remove unused programs, and disable unnecessary startup applications."],
+["Application cannot open","Restart the computer and reinstall or repair the application."],
+["Operating system error","Run system repair tools and check for corrupted system files."],
+["Missing software files","Reinstall the affected software to restore missing files."],
+["Windows update failure","Check internet connection and run Windows Update troubleshooting."],
+["Computer freezes frequently","Close unnecessary programs and check for software conflicts."],
+["Blue screen error","Update drivers and check system files for errors."],
+["Software installation failed","Check storage space and administrator permission."],
+["Program crashes unexpectedly","Update the software to the latest version."],
+["Virus or malware detected","Run antivirus scanning and remove harmful files."],
+["Cannot open files","Check file compatibility and repair damaged files."],
+["Printer software not responding","Restart printer services and reinstall printer drivers."],
+["Driver missing","Download and install the correct device driver."],
+["System takes too long to boot","Disable unnecessary startup applications."],
+["Browser not working","Clear browser cache or reinstall the browser."],
+["Unable to install updates","Free storage space and restart update services."],
+["Computer shows error messages","Search the error code and apply recommended fixes."],
+["Software license problem","Verify the license key or account information."],
+["Application is outdated","Install the newest version of the application."],
+["Settings changed incorrectly","Restore software settings to default."],
+["File cannot be saved","Check storage space and file permissions."],
+["Software is not responding","End the task and reopen the program."],
+["Missing DLL error","Repair or reinstall the required program."],
+["Slow application performance","Close background applications."],
+["Login problem in software","Check username and password information."],
+["Installation stops halfway","Restart installation and check installer files."],
+["Unable to uninstall program","Use the software uninstall tool."],
+["System notification errors","Check system settings and permissions."],
+["Audio software not working","Update audio drivers and settings."],
+["Application conflict","Remove conflicting programs."],
+["Cannot download software","Check internet connection and storage."],
+["Software keeps crashing","Update the program or reinstall it."],
+["Keyboard software not detected","Reconnect device and reinstall drivers."],
+["System restore failed","Check restore points and disk space."],
+["File format unsupported","Use compatible software to open the file."],
+["Software permission denied","Run the program as administrator."],
+["Computer security warning","Scan the computer and update security software."],
+["Cloud application not syncing","Check account and internet connection."],
+["Software shortcut not working","Create a new shortcut."],
+["System settings cannot change","Check user access permissions."],
+["Program installation blocked","Disable temporary security restrictions."],
+["Database application error","Check database connection settings."],
+["Software cannot connect online","Verify network settings."],
+["Program loading slowly","Clear cache and reduce background processes."],
+["Software update stuck","Restart update service."],
+["File recovery failed","Use file recovery tools."],
+["Application missing after restart","Check installation directory."],
+["System performance issue","Perform system cleanup."],
+["Software compatibility issue","Use compatible software version."],
+["Program startup error","Repair or reinstall the application."],
+["Operating system activation issue","Verify activation settings."]
+
+],
+
+
+
+hardware:[
+
+["Computer does not turn on","Check power cable, outlet, and power supply."],
+["Keyboard not working","Reconnect the keyboard or replace damaged cables."],
+["Mouse not detected","Reconnect USB connection or update drivers."],
+["Monitor has no display","Check monitor power and display cables."],
+["Computer overheating","Clean dust and improve ventilation."],
+["Hard drive failure","Replace damaged storage device."],
+["RAM not detected","Reseat RAM or replace faulty memory."],
+["No sound from computer","Check speakers and audio connections."],
+["USB ports not working","Check drivers or test another USB port."],
+["Printer not printing","Check ink, paper, and printer connection."],
+["Computer shuts down suddenly","Check overheating and power supply issues."],
+["Broken power button","Repair or replace the button."],
+["Fan making loud noise","Clean or replace the cooling fan."],
+["Screen flickering","Check cable connection and graphics driver."],
+["Battery not charging","Check charger and battery condition."],
+["Webcam not working","Check camera connection and permissions."],
+["Microphone not detected","Check audio settings and drivers."],
+["Keyboard keys damaged","Clean or replace keyboard."],
+["Monitor has wrong colors","Check display settings and cable."],
+["PC cannot boot","Check storage and hardware connections."],
+["Loose cables inside PC","Reconnect internal cables properly."],
+["Graphics card problem","Check GPU connection and drivers."],
+["Computer produces beeping sounds","Check hardware components."],
+["SSD not detected","Check connection and storage settings."],
+["Laptop screen damaged","Repair or replace display."],
+["Power supply failure","Replace faulty PSU."],
+["Printer offline","Reconnect printer and check settings."],
+["Scanner not detected","Install scanner drivers."],
+["Computer has no internet adapter","Check network hardware."],
+["Cooling system failure","Clean or replace cooling components."],
+["RAM error","Test and replace faulty RAM."],
+["Hard disk slow","Check drive health or replace it."],
+["USB device not recognized","Reconnect or install drivers."],
+["Monitor resolution problem","Adjust display settings."],
+["Computer freezes because of hardware","Check RAM and storage."],
+["Damaged motherboard","Repair or replace motherboard."],
+["Keyboard delay","Check hardware connection."],
+["Mouse cursor moving incorrectly","Clean sensor or replace mouse."],
+["Printer paper jam","Remove stuck paper carefully."],
+["Scanner produces errors","Check scanner connection."],
+["Power interruption damage","Use proper power protection."],
+["External drive not detected","Check USB cable and drive health."],
+["Computer casing damaged","Repair or replace case parts."],
+["Fan not spinning","Replace cooling fan."],
+["Monitor no signal","Check HDMI/VGA connection."],
+["Hardware driver missing","Install correct drivers."],
+["Computer parts dusty","Clean internal components."],
+["Laptop overheating","Clean vents and cooling system."],
+["Speaker not working","Check audio hardware."],
+["Keyboard connection problem","Reconnect or replace keyboard."]
+
+],
+
+
+
+user:[
+
+["Forgot password","Use account recovery or request administrator assistance."],
+["Wrong login details","Check username and password before logging in."],
+["User installed unsafe software","Remove unauthorized applications."],
+["Incorrect computer shutdown","Use proper shutdown procedure."],
+["Accidental file deletion","Restore files from backup."],
+["Wrong settings changed","Restore default settings."],
+["User cannot operate software","Provide proper training."],
+["Opening unknown files","Avoid suspicious files."],
+["Saving files incorrectly","Teach proper file organization."],
+["Using weak passwords","Create stronger passwords."],
+["Sharing passwords","Keep accounts secure."],
+["Installing unnecessary programs","Remove unused applications."],
+["Ignoring updates","Install important updates regularly."],
+["Not following lab rules","Provide user guidelines."],
+["Wrong printer usage","Teach correct printing steps."],
+["Changing system settings","Limit user permissions."],
+["Downloading unsafe files","Use trusted sources only."],
+["Improper computer handling","Practice careful device usage."],
+["Not logging out","Always sign out after use."],
+["Deleting important files","Check before deleting."],
+["Using too many programs","Close unused applications."],
+["Incorrect internet usage","Follow network policies."],
+["User cannot troubleshoot","Provide basic troubleshooting guide."],
+["Forgot account information","Use recovery options."],
+["Incorrect keyboard usage","Provide keyboard guidance."],
+["Poor file management","Organize files properly."],
+["Ignoring warnings","Read system notifications."],
+["Not reporting problems","Inform administrator immediately."],
+["Using unauthorized devices","Allow approved devices only."],
+["Wrong software settings","Reset configurations."],
+["Sharing computer improperly","Follow user policies."],
+["Not updating antivirus","Enable automatic updates."],
+["Using too much storage","Delete unnecessary files."],
+["Incorrect installation steps","Follow installation instructions."],
+["Changing passwords incorrectly","Use proper account settings."],
+["Using unknown websites","Avoid unsafe websites."],
+["Not checking cables","Check connections first."],
+["Improper cleaning","Follow cleaning procedures."],
+["Not restarting computer","Restart when required."],
+["Ignoring maintenance reminders","Perform scheduled maintenance."],
+["Using incorrect applications","Use approved programs."],
+["Not protecting files","Create backups."],
+["Multiple failed logins","Wait or reset account."],
+["Wrong network settings","Follow network instructions."],
+["Not asking for assistance","Report technical problems."],
+["Poor computer habits","Follow proper computer practices."],
+["Incorrect file sharing","Use secure sharing methods."],
+["Not checking storage","Monitor disk space."],
+["Using outdated software","Update applications."],
+["Not following security rules","Follow cybersecurity guidelines."]
+
+],
+
+
+
+network:[
+
+["No internet connection","Restart router and check cables."],
+["Slow network speed","Check bandwidth usage and connections."],
+["IP address conflict","Renew IP address settings."],
+["Disconnected LAN cable","Reconnect network cable."],
+["WiFi cannot connect","Check password and network settings."],
+["Router not working","Restart or reset router."],
+["Network cable damaged","Replace the cable."],
+["Weak WiFi signal","Move closer to router."],
+["DNS error","Change or refresh DNS settings."],
+["Network printer unavailable","Reconnect printer to network."],
+["Server connection failed","Check server status."],
+["Network keeps disconnecting","Check cables and router."],
+["High network traffic","Limit unnecessary usage."],
+["Incorrect IP configuration","Set correct network settings."],
+["Firewall blocking connection","Adjust firewall settings."],
+["Internet service interruption","Contact internet provider."],
+["Outdated network driver","Update network drivers."],
+["Router overheating","Improve router ventilation."],
+["Poor cable management","Organize network cables."],
+["Network device failure","Replace faulty equipment."],
+["Slow file transfer","Check network speed."],
+["Cannot access shared folder","Check permissions."],
+["LAN not detected","Check network adapter."],
+["Network maintenance required","Perform regular checks."],
+["Unauthorized devices connected","Secure network access."],
+["No network after restart","Restart network services."],
+["Connection timeout","Check network stability."],
+["Incorrect gateway settings","Correct network configuration."],
+["Poor WiFi coverage","Add access points."],
+["Network security issue","Update passwords."],
+["Router settings error","Restore correct settings."],
+["Cable unplugged","Reconnect cable properly."],
+["Network adapter disabled","Enable adapter settings."],
+["Internet speed drops","Check connection usage."],
+["Switch malfunction","Restart or replace switch."],
+["Network monitoring problem","Check monitoring tools."],
+["Server unavailable","Check server operation."],
+["Connectivity issue","Test network connection."],
+["Old network equipment","Upgrade devices."],
+["Network password forgotten","Reset wireless password."],
+["Maintenance schedule missed","Perform network maintenance."],
+["Connection interference","Remove signal obstacles."],
+["Incorrect firewall rules","Update firewall settings."],
+["Network configuration error","Review settings."],
+["Data transfer failure","Check network devices."],
+["Unstable wireless connection","Improve signal strength."],
+["Network device overheating","Improve cooling."],
+["Internet access blocked","Check security settings."],
+["Poor network performance","Optimize network setup."],
+["Network equipment damaged","Repair or replace equipment."]
+
+]
+
+};
+
+
+
+// YOUR CODE CONTINUES HERE
+
+
+
+
+function showProblems(category){
+
+
+let output="";
+
+
+output+=
+"<h2>"+category.toUpperCase()+" PROBLEMS</h2>";
+
+
+
+database[category].forEach((item,index)=>{
+
+
+output+=`
+
+<div class="problem">
+
+<h3>${index+1}. ${item[0]}</h3>
+
+<p>
+<b>Solution:</b>
+${item[1]}
+</p>
+
+
+</div>
+
+`;
+
+});
+
+
+
+document.getElementById("content").innerHTML=output;
+
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
